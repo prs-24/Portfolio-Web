@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prateek's Portfolio</title>
+  <meta name="description" content="Professional portfolio of Prateek — Developer specializing in modern web technologies, creative UI/UX, and scalable applications." />
+  <meta name="keywords" content="developer, portfolio, full-stack, web developer, frontend, backend" />
+  <meta name="author" content="Prateek" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body class="bg-dark-900 text-gray-200 font-body antialiased overflow-x-hidden">
+
+  <!-- NAVIGATION -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="text-2xl font-heading font-bold bg-gradient-to-r from-accent-cyan to-accent-purple bg-clip-text text-transparent hover:opacity-80 transition">
+        &lt;PRS /&gt;
+      </a>
+      <ul class="hidden md:flex items-center gap-8 font-heading text-sm font-medium">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li>
+          <a href="#contact" class="ml-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-accent-cyan to-accent-purple text-dark-900 font-semibold text-sm hover:shadow-lg hover:shadow-accent-cyan/30 transition-all duration-300 hover:scale-105">
+            Hire Me
+          </a>
+        </li>
+      </ul>
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2 z-50 relative" aria-label="Toggle menu">
+        <span class="menu-line w-6 h-0.5 bg-gray-200 transition-all duration-300 block"></span>
+        <span class="menu-line w-6 h-0.5 bg-gray-200 transition-all duration-300 block"></span>
+        <span class="menu-line w-4 h-0.5 bg-gray-200 transition-all duration-300 ml-auto block"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden fixed inset-0 bg-dark-900/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-500 z-40">
+      <li><a href="#hero" class="mobile-nav-link text-2xl font-heading font-semibold">Home</a></li>
+      <li><a href="#about" class="mobile-nav-link text-2xl font-heading font-semibold">About</a></li>
+      <li><a href="#skills" class="mobile-nav-link text-2xl font-heading font-semibold">Skills</a></li>
+      <li><a href="#projects" class="mobile-nav-link text-2xl font-heading font-semibold">Projects</a></li>
+      <li><a href="#experience" class="mobile-nav-link text-2xl font-heading font-semibold">Experience</a></li>
+      <li><a href="#contact" class="mobile-nav-link text-2xl font-heading font-semibold">Contact</a></li>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+      <p class="text-accent-cyan font-heading font-medium text-lg md:text-xl mb-4 opacity-0 animate-fade-in" style="animation-delay:0.2s">
+        👋 Hello, I'm
+      </p>
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-heading font-black mb-6 opacity-0 animate-fade-in" style="animation-delay:0.4s">
+        <span class="bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-purple bg-clip-text text-transparent">
+          Prateek
+        </span>
+      </h1>
+      <div class="h-12 md:h-16 mb-8 flex items-center justify-center opacity-0 animate-fade-in" style="animation-delay:0.6s">
+        <span id="typing-text" class="text-xl md:text-3xl font-heading font-light text-gray-300 border-r-2 border-accent-cyan pr-1"></span>
+      </div>
+      <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 opacity-0 animate-fade-in" style="animation-delay:0.8s">
+       I build smart applications using AI, ML, and modern web technologies.
+      Focused on innovation, performance, and real-world impact.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center opacity-0 animate-fade-in" style="animation-delay:1s">
+        <a href="#projects" class="group px-8 py-4 rounded-full bg-gradient-to-r from-accent-cyan to-accent-blue text-dark-900 font-heading font-bold text-lg hover:shadow-xl hover:shadow-accent-cyan/25 transition-all duration-300 hover:scale-105">
+          View My Work <span class="inline-block ml-2 transition-transform group-hover:translate-x-1">→</span>
+        </a>
+        <a href="#contact" class="px-8 py-4 rounded-full border-2 border-gray-600 text-gray-300 font-heading font-bold text-lg hover:border-accent-purple hover:text-accent-purple transition-all duration-300 hover:scale-105">
+          Get In Touch
+        </a>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-fade-in" style="animation-delay:1.4s">
+      <span class="text-xs text-gray-500 font-heading uppercase tracking-widest">Scroll</span>
+      <div class="w-6 h-10 border-2 border-gray-600 rounded-full flex justify-center pt-2">
+        <div class="w-1 h-2 bg-accent-cyan rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-24 md:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 scroll-animate">
+        <span class="text-accent-cyan font-heading font-semibold text-sm uppercase tracking-[0.3em]">About Me</span>
+        <h2 class="text-4xl md:text-5xl font-heading font-bold mt-3 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Who I Am</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent-cyan to-accent-purple mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="scroll-animate relative group">
+          <!-- Glow effect behind the card -->
+          <div class="absolute inset-0 bg-gradient-to-br from-accent-cyan/10 to-accent-purple/10 rounded-2xl blur-2xl scale-95 -z-10"></div>
+          <div class="glass-card p-2 rounded-2xl">
+            <div class="aspect-square rounded-xl bg-gradient-to-br from-accent-cyan/20 to-accent-purple/20 flex items-center justify-center overflow-hidden relative">
+              <img
+                src="Image/profilepicture.png"
+                alt="Prateek"
+                class="absolute inset-0 w-full h-full object-contain object-bottom z-10"
+              />
+            </div>
+          </div>
+          <!-- Floating icons outside the image box -->
+          <div class="absolute -top-4 -right-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float z-20 shadow-lg shadow-accent-cyan/20" style="animation-delay:0s">
+            <span class="text-xl">⚛️</span>
+          </div>
+          <div class="absolute -bottom-4 -right-4 w-12 h-12 rounded-xl glass-card flex items-center justify-center animate-float z-20 shadow-lg shadow-accent-purple/20" style="animation-delay:2s">
+            <span class="text-xl">🐍</span>
+          </div>
+          <div class="absolute top-1/2 -right-6 w-10 h-10 rounded-xl glass-card flex items-center justify-center animate-float z-20 shadow-lg shadow-accent-blue/20" style="animation-delay:4s">
+            <span class="text-lg">🚀</span>
+          </div>
+        </div>
+        <div class="scroll-animate">
+          <h3 class="text-2xl md:text-3xl font-heading font-bold text-white mb-6">
+            Passionate about building <span class="text-accent-cyan">exceptional</span> digital solutions
+          </h3>
+          <p class="text-gray-400 leading-relaxed mb-6">
+            I’m an AI and software developer focused on building impactful technology using machine learning, computer vision, and modern software engineering.
+          </p>
+          <p class="text-gray-400 leading-relaxed mb-8">
+            My projects often involve integrating IoT sensors, intelligent data processing, and real-time systems to create practical solutions that bridge hardware and software. I enjoy turning complex ideas into scalable applications through innovation and continuous learning.
+          </p>
+          <div class="grid grid-cols-3 gap-6">
+            <div class="text-center glass-card p-4 rounded-xl">
+              <div class="text-3xl font-heading font-black text-accent-cyan">10+</div>
+              <div class="text-xs text-gray-500 mt-1 font-heading uppercase tracking-wider">Projects</div>
+            </div>
+            <div class="text-center glass-card p-4 rounded-xl">
+              <div class="text-3xl font-heading font-black text-accent-purple">8+</div>
+              <div class="text-xs text-gray-500 mt-1 font-heading uppercase tracking-wider">Technologies</div>
+            </div>
+            <div class="text-center glass-card p-4 rounded-xl">
+              <div class="text-3xl font-heading font-black text-accent-blue">100%</div>
+              <div class="text-xs text-gray-500 mt-1 font-heading uppercase tracking-wider">Dedication</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="py-24 md:py-32 relative bg-dark-800/50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 scroll-animate">
+        <span class="text-accent-purple font-heading font-semibold text-sm uppercase tracking-[0.3em]">My Skills</span>
+        <h2 class="text-4xl md:text-5xl font-heading font-bold mt-3 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Technical Expertise</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent-purple to-accent-pink mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-8 scroll-animate hover:border-accent-cyan/30 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-xl bg-accent-cyan/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="text-3xl">🎨</span>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-white mb-4">Frontend</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span><span class="skill-tag">React</span>
+            <span class="skill-tag">Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-8 scroll-animate hover:border-accent-purple/30 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-xl bg-accent-purple/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="text-3xl">⚙️</span>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-white mb-4">Backend</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Python</span><span class="skill-tag">Flask</span>
+            <span class="skill-tag">REST APIs</span><span class="skill-tag">FastAPI</span>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-8 scroll-animate hover:border-accent-blue/30 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-xl bg-accent-blue/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="text-3xl">🗄️</span>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-white mb-4">AI/Machine learning</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">TensorFlow</span><span class="skill-tag">PyTorch</span>
+            <span class="skill-tag">OpenCV</span><span class="skill-tag">Scikit-learn</span>
+            <span class="skill-tag">NumPy</span><span class="skill-tag">Pandas</span>
+            <span class="skill-tag">SymPy</span><span class="skill-tag">MatPlotlib</span>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-8 scroll-animate hover:border-accent-pink/30 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-xl bg-accent-pink/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="text-3xl">🚀</span>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-white mb-4">IoT & hardware</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Arduino</span><span class="skill-tag">ESP32</span>
+            <span class="skill-tag">IoT Sensors</span><span class="skill-tag">Embedded Interfaces</span>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-8 scroll-animate hover:border-accent-cyan/30 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-xl bg-accent-cyan/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="text-3xl">✨</span>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-white mb-4">Design</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Figma</span><span class="skill-tag">UI/UX</span>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-8 scroll-animate hover:border-accent-purple/30 transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-xl bg-accent-purple/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <span class="text-3xl">🧠</span>
+          </div>
+          <h3 class="text-xl font-heading font-bold text-white mb-4">Other</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag">Problem Solving</span><span class="skill-tag">Research & Experimentation</span>
+            <span class="skill-tag">Testing</span><span class="skill-tag">Technical Documentation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="py-24 md:py-32 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 scroll-animate">
+        <span class="text-accent-blue font-heading font-semibold text-sm uppercase tracking-[0.3em]">Portfolio</span>
+        <h2 class="text-4xl md:text-5xl font-heading font-bold mt-3 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Featured Projects</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div class="project-card glass-card rounded-2xl overflow-hidden scroll-animate group">
+          <div class="relative h-48 bg-gradient-to-br from-accent-cyan/20 to-accent-blue/20 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-6xl group-hover:scale-110 transition-transform duration-500">📈</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan font-heading font-medium">Python</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-purple/10 text-accent-purple font-heading font-medium">Pandas</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-pink/10 text-accent-pink font-heading font-medium">Plotly</span>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-white mb-2 group-hover:text-accent-cyan transition-colors">Aadhaar Enrolment Insights- Data Analytics Platform</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Developed a Python-based analytics platform using Prophet to forecast Aadhaar trends with 85% accuracy, leveraging Plotly to visualize age-specific enrollment and district performance, optimizing resource allocation across 700+ districts and 15+ urban hubs.</p>
+            <div class="flex gap-3">
+              <!-- <a href="#" class="text-sm text-accent-cyan hover:text-accent-blue transition-colors font-heading font-medium flex items-center gap-1">Live Demo ↗</a> -->
+              <a href="https://github.com/prs-24/Aadhaar-Enrolment-Insights" target="_blank" class="text-sm text-gray-400 hover:text-white transition-colors font-heading font-medium flex items-center gap-1">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass-card rounded-2xl overflow-hidden scroll-animate group">
+          <div class="relative h-48 bg-gradient-to-br from-accent-purple/20 to-accent-pink/20 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-6xl group-hover:scale-110 transition-transform duration-500">🎬</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-purple/10 text-accent-purple font-heading font-medium">FastAPI</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-pink/10 text-accent-pink font-heading font-medium">Scikit-learn</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan font-heading font-medium">TMDB API</span>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-white mb-2 group-hover:text-accent-purple transition-colors">Intelligent Movie Recommendation System with Dynamic Dataset Pipeline</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Developed a production-ready FastAPI web app using TMDB API and Scikit-learn, delivering real-time, metadata-driven movie recommendations with sub-200ms latency and automated data pipelines.</p>
+            <div class="flex gap-3">
+              <a href="https://movie-recommendation-system-bkl8.onrender.com" target="_blank" class="text-sm text-accent-purple hover:text-accent-pink transition-colors font-heading font-medium flex items-center gap-1">Live Demo ↗</a>
+              <a href="https://github.com/prs-24/Movie-Recommendation-System" target="_blank" class="text-sm text-gray-400 hover:text-white transition-colors font-heading font-medium flex items-center gap-1">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass-card rounded-2xl overflow-hidden scroll-animate group">
+          <div class="relative h-48 bg-gradient-to-br from-accent-blue/20 to-accent-cyan/20 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-6xl group-hover:scale-110 transition-transform duration-500">☀️</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-blue/10 text-accent-blue font-heading font-medium">ESP32</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan font-heading font-medium">ThingsBoard</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-purple/10 text-accent-purple font-heading font-medium">Web-Dasboards</span>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-white mb-2 group-hover:text-accent-blue transition-colors">EcoVision- ESP32-Based Solar Energy Monitoring & IoT Analytics System</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Developed EcoVision, an ESP32-based IoT system streaming real-time air quality and climate data to ThingsBoard Cloud via MQTT, featuring a custom web dashboard for scalable remote monitoring.</p>
+            <div class="flex gap-3">
+              <a href="https://ecovisionpro.vercel.app/" target="_blank" class="text-sm text-accent-blue hover:text-accent-cyan transition-colors font-heading font-medium flex items-center gap-1">Live Demo ↗</a>
+              <a href="https://github.com/prs-24/EcoVisionPro_Web" target="_blank" class="text-sm text-gray-400 hover:text-white transition-colors font-heading font-medium flex items-center gap-1">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass-card rounded-2xl overflow-hidden scroll-animate group">
+          <div class="relative h-48 bg-gradient-to-br from-accent-pink/20 to-accent-purple/20 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-6xl group-hover:scale-110 transition-transform duration-500">✏️</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-pink/10 text-accent-pink font-heading font-medium">Google Cloud Vision</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-purple/10 text-accent-purple font-heading font-medium">OpenCV</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan font-heading font-medium">Python</span>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-white mb-2 group-hover:text-accent-pink transition-colors">AI Model for Handwritten Math Expression Recognition and Solving</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Developed an AI Math Solver integrating Google Cloud Vision and SymPy via Gradio, utilizing OpenCV image enhancement to transform handwritten expressions into real-time symbolic solutions.</p>
+            <div class="flex gap-3">
+              <!-- <a href="#" class="text-sm text-accent-pink hover:text-accent-purple transition-colors font-heading font-medium flex items-center gap-1">Live Demo ↗</a> -->
+              <a href="https://github.com/prs-24/AI-Model-for-Handwritten-Math-Expression-Recognition-and-Solving" target="_blank" class="text-sm text-gray-400 hover:text-white transition-colors font-heading font-medium flex items-center gap-1">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card glass-card rounded-2xl overflow-hidden scroll-animate group">
+          <div class="relative h-48 bg-gradient-to-br from-accent-cyan/20 to-accent-purple/20 overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-6xl group-hover:scale-110 transition-transform duration-500">🌱</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan font-heading font-medium">ESP32</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-purple/10 text-accent-purple font-heading font-medium">Signal Conditioning</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-accent-pink/10 text-accent-pink font-heading font-medium">Control Syatems</span>
+            </div>
+            <h3 class="text-xl font-heading font-bold text-white mb-2 group-hover:text-accent-cyan transition-colors">Smart Hydroponic Nutrient & pH Regulation System </h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Developed an ESP32-based hydroponic system featuring isolated analog interfaces and ADC calibration for noise-resilient pH and TDS monitoring, utilizing real-time control algorithms to automate nutrient and relay actuation.</p>
+            <div class="flex gap-3">
+              <!-- <a href="#" class="text-sm text-accent-cyan hover:text-accent-purple transition-colors font-heading font-medium flex items-center gap-1">Live Demo ↗</a> -->
+              <a href="https://github.com/prs-24/Smart-Hydroponic-Nutrient-pH-Regulation-System-Using-ESP32-with-Sensor-Isolation-Techniques" target="_blank" class="text-sm text-gray-400 hover:text-white transition-colors font-heading font-medium flex items-center gap-1">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+      
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE / EDUCATION SECTION -->
+   <section id="experience" class="py-24 md:py-32 relative bg-dark-800/50"> 
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16 scroll-animate">
+        <span class="text-accent-pink font-heading font-semibold text-sm uppercase tracking-[0.3em]">Journey</span>
+        <h2 class="text-4xl md:text-5xl font-heading font-bold mt-3 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Experience & Education</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent-pink to-accent-purple mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="relative">
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-accent-cyan via-accent-purple to-accent-pink md:-translate-x-px"></div>
+
+
+
+        <div class="relative flex flex-col md:flex-row gap-8 mb-12 scroll-animate">
+          <div class="md:w-1/2 md:pr-12"></div>
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-accent-pink border-4 border-dark-900 -translate-x-1/2 mt-8 z-10"></div>
+          <div class="md:w-1/2 md:pl-12">
+            <div class="glass-card p-6 rounded-2xl inline-block text-left">
+              <span class="text-accent-pink text-xs font-heading font-bold uppercase tracking-wider">2024 — 2028</span>
+              <h3 class="text-xl font-heading font-bold text-white mt-2">B.Tech in Electrical Engineering (Major in E-Vehicle Technology) </h3>
+              <p class="text-accent-blue font-heading font-medium text-sm mt-1">Rajiv Gandhi Institute of Petroleum Technology</p>
+              <p class="text-gray-400 text-sm mt-3 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+         <div class="relative flex flex-col md:flex-row gap-8 mb-12 scroll-animate">
+          <div class="md:w-1/2 md:pr-12"></div>
+          <div class="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-accent-purple border-4 border-dark-900 -translate-x-1/2 mt-8 z-10"></div>
+          <div class="md:w-1/2 md:pl-12">
+            <div class="glass-card p-6 rounded-2xl inline-block text-left">
+              <span class="text-accent-purple text-xs font-heading font-bold uppercase tracking-wider">2022 — 2024</span>
+              <h3 class="text-xl font-heading font-bold text-white mt-2">High School</h3>
+              <p class="text-accent-cyan font-heading font-medium text-sm mt-1">Seth Anandram Jaipuria School, Lucknow</p>
+              <p class="text-gray-400 text-sm mt-3 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-24 md:py-32 relative">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16 scroll-animate">
+        <span class="text-accent-cyan font-heading font-semibold text-sm uppercase tracking-[0.3em]">Get In Touch</span>
+        <h2 class="text-4xl md:text-5xl font-heading font-bold mt-3 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">Let's Work Together</h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-accent-cyan to-accent-purple mx-auto mt-4 rounded-full"></div>
+        <p class="text-gray-400 mt-6 max-w-xl mx-auto">Have a project in mind or want to discuss an opportunity? Send me a message and I'll get back to you promptly.</p>
+      </div>
+      <div class="grid md:grid-cols-5 gap-8">
+        <div class="md:col-span-2 space-y-6 scroll-animate">
+          <div class="glass-card p-6 rounded-2xl flex items-start gap-4 hover:border-accent-cyan/30 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-accent-cyan/10 flex items-center justify-center shrink-0">
+              <span class="text-xl">📧</span>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-white text-sm">Email</h4>
+              <p class="text-gray-400 text-sm mt-1"><a href="/cdn-cgi/l/email-protection#54373b3a3a3137207a2426352031313f26273d3a3c35143339353d387a373b39" class="__cf_email__" data-cfemail="1c6c6e7d687979775c79647d716c7079327f7371">[email&#160;protected]</a></p>
+            </div>
+          </div>
+          <div class="glass-card p-6 rounded-2xl flex items-start gap-4 hover:border-accent-purple/30 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-accent-purple/10 flex items-center justify-center shrink-0">
+              <span class="text-xl">📍</span>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-white text-sm">Location</h4>
+              <p class="text-gray-400 text-sm mt-1">India</p>
+            </div>
+          </div>
+          <div class="glass-card p-6 rounded-2xl flex items-start gap-4 hover:border-accent-blue/30 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-accent-blue/10 flex items-center justify-center shrink-0">
+              <span class="text-xl">🔗</span>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold text-white text-sm">Social</h4>
+              <div class="flex gap-3 mt-2">
+                <a href="https://github.com/prs-24" target="_blank" class="text-gray-400 hover:text-accent-cyan transition-colors text-sm">GitHub</a>
+                <a href="https://www.linkedin.com/in/prajsinha/" target="_blank" class="text-gray-400 hover:text-accent-blue transition-colors text-sm">LinkedIn</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-3 scroll-animate">
+          <form id="contact-form" class="glass-card p-8 rounded-2xl space-y-6">
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-sm font-heading font-medium text-gray-300 mb-2">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="John Doe"
+                  class="w-full px-4 py-3 rounded-xl bg-dark-700/50 border border-gray-700 text-white placeholder-gray-500 focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan/50 transition-all outline-none font-body" />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-heading font-medium text-gray-300 mb-2">Your Email</label>
+                <input type="email" id="email" name="email" required placeholder="john@example.com"
+                  class="w-full px-4 py-3 rounded-xl bg-dark-700/50 border border-gray-700 text-white placeholder-gray-500 focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan/50 transition-all outline-none font-body" />
+              </div>
+            </div>
+            <div>
+              <label for="subject" class="block text-sm font-heading font-medium text-gray-300 mb-2">Subject</label>
+              <input type="text" id="subject" name="subject" required placeholder="Project Inquiry"
+                class="w-full px-4 py-3 rounded-xl bg-dark-700/50 border border-gray-700 text-white placeholder-gray-500 focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan/50 transition-all outline-none font-body" />
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-heading font-medium text-gray-300 mb-2">Message</label>
+              <textarea id="message" name="message" required rows="5" placeholder="Tell me about your project..."
+                class="w-full px-4 py-3 rounded-xl bg-dark-700/50 border border-gray-700 text-white placeholder-gray-500 focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan/50 transition-all outline-none font-body resize-none"></textarea>
+            </div>
+            <button type="submit" id="submit-btn"
+              class="w-full py-4 rounded-xl bg-gradient-to-r from-accent-cyan to-accent-purple text-dark-900 font-heading font-bold text-lg hover:shadow-xl hover:shadow-accent-cyan/25 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed">
+              Send Message 🚀
+            </button>
+            <div id="form-status" class="hidden"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-12 border-t border-gray-800/50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <a href="#hero" class="text-xl font-heading font-bold bg-gradient-to-r from-accent-cyan to-accent-purple bg-clip-text text-transparent">&lt;PRS /&gt;</a>
+        <div class="flex gap-6">
+          <a href="https://github.com/prs-24" target="_blank" class="text-gray-400 hover:text-accent-cyan transition-colors text-sm">GitHub</a>
+          <a href="https://www.linkedin.com/in/prajsinha/" target="_blank" class="text-gray-400 hover:text-accent-blue transition-colors text-sm">LinkedIn</a>
+          <a href="/cdn-cgi/l/email-protection#31525e5f5f5452451f4143504554545a4342585f595071565c50585d1f525e5c" class="text-gray-400 hover:text-accent-pink transition-colors text-sm">Email</a>
+        </div>
+        <p class="text-gray-500 text-sm font-heading">© 2026 Prateek. Built with 💜</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none">
+    <div class="glass-card px-6 py-4 rounded-xl border-accent-cyan/30 flex items-center gap-3 max-w-sm">
+      <span id="toast-icon" class="text-2xl">✅</span>
+      <p id="toast-message" class="text-sm text-gray-200 font-heading"></p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
